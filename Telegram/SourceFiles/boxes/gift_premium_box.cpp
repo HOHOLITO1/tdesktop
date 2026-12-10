@@ -66,6 +66,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/wrap/padding_wrap.h"
 #include "ui/wrap/slide_wrap.h"
 #include "ui/wrap/table_layout.h"
+#include "giftgram/giftgram_prices.h" // GiftGram: market prices.
 #include "ui/basic_click_handlers.h" // UrlClickHandler::Open.
 #include "ui/painter.h"
 #include "ui/rect.h"
@@ -613,6 +614,9 @@ void AddUniqueGiftPropertyRows(
 			backdrops,
 			SpinnerState::FinishedBackdrop),
 		margin);
+	if (!spinner) {
+		GiftGram::AddMarketPricesRow(table, *unique); // GiftGram.
+	}
 }
 
 namespace {

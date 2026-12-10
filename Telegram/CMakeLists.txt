@@ -406,6 +406,8 @@ PRIVATE
     boxes/gift_onchain_offer_box.h
     boxes/gift_premium_box.cpp
     boxes/gift_premium_box.h
+    giftgram/giftgram_prices.cpp
+    giftgram/giftgram_prices.h
     boxes/keys_legend.cpp
     boxes/keys_legend.h
     boxes/language_box.cpp
