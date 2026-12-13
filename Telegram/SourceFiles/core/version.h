@@ -18,10 +18,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #endif // TDESKTOP_ALLOW_CLOSED_ALPHA
 
 // used in Updater.cpp and Setup.iss for Windows
-constexpr auto AppId = "{53F49750-6209-4FBF-9CA8-7A333C87D1ED}"_cs;
-constexpr auto AppNameOld = "Telegram Win (Unofficial)"_cs;
-constexpr auto AppName = "Telegram Desktop"_cs;
-constexpr auto AppFile = "Telegram"_cs;
+// GiftGram: own identity, so it never mixes with official Telegram.
+constexpr auto AppId = "{5731EDD5-0DFA-4562-9FAF-868174377D62}"_cs;
+constexpr auto AppNameOld = "GiftGram (Legacy)"_cs;
+constexpr auto AppName = "GiftGram"_cs;
+constexpr auto AppFile = "GiftGram"_cs;
 constexpr auto AppVersion = 7005002;
 constexpr auto AppVersionStr = "7.5.2";
 constexpr auto AppBetaVersion = false;

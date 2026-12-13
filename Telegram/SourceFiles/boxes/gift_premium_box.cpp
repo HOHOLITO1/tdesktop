@@ -615,7 +615,10 @@ void AddUniqueGiftPropertyRows(
 			SpinnerState::FinishedBackdrop),
 		margin);
 	if (!spinner) {
-		GiftGram::AddMarketPricesRow(table, *unique); // GiftGram.
+		GiftGram::AddMarketPricesRow( // GiftGram.
+			table,
+			&show->session(),
+			*unique);
 	}
 }
 

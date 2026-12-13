@@ -15,6 +15,8 @@ jobs:
     name: Windows
     runs-on: windows-latest
     timeout-minutes: 360
+    permissions:
+      contents: write
 
     strategy:
       matrix:
@@ -214,7 +216,7 @@ jobs:
         run: |
           set OUT=%TBUILD%\%REPO_NAME%\out\Debug
           mkdir artifact
-          move %OUT%\Telegram.exe artifact/
+          move %OUT%\Telegram.exe artifact\GiftGram.exe
       - uses: actions/upload-artifact@v7
         name: Upload artifact.
         if: env.UPLOAD_ARTIFACT == 'true'
@@ -222,3 +224,23 @@ jobs:
           name: ${{ env.ARTIFACT_NAME }}
           path: artifact\
           retention-days: 14
+
+      - name: Publish release.
+        if: startsWith(github.ref, 'refs/tags/giftgram-v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zip = "GiftGram-$($tag -replace '^giftgram-', '')-windows-x64.zip"
+          Compress-Archive -Path artifact\* -DestinationPath $zip
+          $notes = @"
+          GiftGram for Windows (x64).
+
+          1. Download $zip below and unpack it to any folder.
+          2. Run GiftGram.exe. If Windows SmartScreen warns, press "More info" -> "Run anyway".
+          3. GiftGram keeps its data next to GiftGram.exe and never touches the official Telegram app.
+
+          Test build: debug, large and slower than final builds.
+          "@
+          gh release create $tag $zip --repo "${{ github.repository }}" --title "GiftGram $($tag -replace '^giftgram-', '')" --notes $notes --prerelease
